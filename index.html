@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Romisaa ♥</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Single-Page Shared Canvases -->
+  <canvas id="canvas-2d"></canvas>
+  <div id="canvas-3d"></div>
+
+  <!-- Subtle Vignette & Cinematic Transition Veil -->
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="transition-veil" aria-hidden="true"></div>
+
+  <!-- Minimal Top HUD -->
+  <header class="hud-top" id="hud-top">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span class="brand-title">FOR ROMISAA</span>
+      <span class="brand-sub" id="scene-subtitle">I · A Letter For You</span>
+    </div>
+
+    <div class="hud-controls">
+      <nav class="scene-dots" aria-label="Scenes">
+        <button class="scene-dot active" data-scene="0" title="I · The Letter"></button>
+        <button class="scene-dot" data-scene="1" title="II · Christmas Fireworks"></button>
+        <button class="scene-dot" data-scene="2" title="III · The World"></button>
+        <button class="scene-dot" data-scene="3" title="IV · Her Garden"></button>
+      </nav>
+
+      <button class="hud-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle Sound">
+        <span class="sound-icon" id="sound-icon">♪</span>
+        <span id="sound-label">Sound On</span>
+      </button>
+
+      <button class="hud-btn" id="btn-replay" title="Replay Scene" aria-label="Replay Scene">
+        <span>↻ Replay</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Scene 1: Prompt before clicking the envelope -->
+  <div class="scene1-hint" id="scene1-hint">
+    <p class="hint-code">coded a love letter for you.</p>
+    <p class="hint-action">Click the heart seal to open</p>
+  </div>
+
+  <!-- Scene 1: Opened Letter Card (Arabic Text in Aref Ruqaa + Natural Photo) -->
+  <div class="letter-overlay hidden" id="scene1-letter-overlay">
+    <div class="letter-card" id="letter-card">
+      <div class="letter-photo-wrap">
+        <img src="assets/photo.png" alt="Romisaa" class="letter-photo" />
+      </div>
+      <div class="letter-text-wrap" dir="rtl" lang="ar">
+        <p class="letter-line" style="--delay: 0.25s">
+          مش عارف أبدأ منين بس وجودك بيفرق معايا أوي ضحكتك بتكمل يومي وأي حاجة انتي فيها بتبقى أحلى
+        </p>
+        <p class="letter-line" style="--delay: 0.85s">
+          وبالنسبة للامتحانات والكوابيس عارف إنك خايفة وده طبيعي عشان إنتي مهتمة بس إنتي أكبر من أي امتحان ذاكري واعملي كل اللي عليكي ومتنسيش تنامي وتاكلي كويس عشان صحتك اهم من كل حاجة ومهما كانت النتيجة .. قيمتك عندي مش درجة أنا جنبك يا رومي
+        </p>
+      </div>
+    </div>
+    <button class="next-btn" id="btn-to-scene2">
+      <span>Continue</span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- Scene 2: Next button after fireworks bloom -->
+  <div class="scene-footer hidden" id="scene2-footer">
+    <button class="next-btn" id="btn-to-scene3">
+      <span>Look Up at the World</span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- Scene 3: Glowing Yellow Globe Quote (No Numbers) -->
+  <div class="globe-overlay hidden" id="scene3-overlay">
+    <p class="globe-quote" id="globe-quote">
+      "Out of all the girls in the world, I chose you."
+    </p>
+    <p class="globe-hint">Drag to rotate the Earth</p>
+    <button class="next-btn" id="btn-to-scene4">
+      <span>Enter Your Garden</span>
+      <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- Scene 4: 3D Garden Opening Title, Floating Messages & Ending Trigger -->
+  <div class="garden-overlay hidden" id="scene4-overlay">
+    <div class="garden-intro" id="garden-intro">
+      <p class="garden-pov">POV</p>
+      <h1 class="garden-title">she loves flowers...</h1>
+      <p class="garden-sub">so I coded her a garden<br />that never wilts</p>
+    </div>
+
+    <div class="floating-messages-layer hidden" id="floating-messages-layer"></div>
+
+    <div class="garden-prompt hidden" id="garden-prompt">
+      <span dir="rtl" lang="ar">دوسي على أي رسالة طايرة في الجو عشان تفتحيها</span>
+      <span class="msg-counter" id="msg-counter"></span>
+    </div>
+
+    <div class="garden-footer hidden" id="garden-footer">
+      <button class="next-btn" id="btn-to-ending">
+        <span>Finish ♥</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scene 4: Opened Floating Message Modal in Mid-Air -->
+  <div class="air-message-modal hidden" id="air-message-modal">
+    <div class="air-message-card" id="air-message-card">
+      <div class="air-card-glow"></div>
+      <p class="air-message-text" id="air-message-text" dir="rtl" lang="ar"></p>
+      <button class="air-close-btn" id="btn-close-air-msg" aria-label="Close message">✕</button>
+    </div>
+  </div>
+
+  <!-- Finale / Ending Screen -->
+  <div class="ending-overlay hidden" id="ending-overlay">
+    <div class="ending-card">
+      <div class="ending-heart">♥</div>
+      <h2 class="ending-title">For You, Romisaa</h2>
+      <p class="ending-ar" dir="rtl" lang="ar">أنا جنبك دايماً.. في كل وقت وفي كل خطوة</p>
+      <p class="ending-en">Always beside you. Always proud of you.</p>
+      <button class="next-btn" id="btn-replay-all">
+        <span>↻ Replay From Beginning</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Local Vendor & App Scripts -->
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="audio.js"></script>
+  <script src="scenes/scene1_envelope.js"></script>
+  <script src="scenes/scene2_fireworks.js"></script>
+  <script src="scenes/scene3_globe.js"></script>
+  <script src="scenes/scene4_garden.js"></script>
+  <script src="fx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
